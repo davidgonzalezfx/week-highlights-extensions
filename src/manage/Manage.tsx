@@ -1,5 +1,7 @@
 import { useState, useMemo } from 'react'
+import { Moon, Sun } from 'lucide-react'
 import { useHighlights } from '@/hooks/useHighlights'
+import { useTheme } from '@/hooks/useTheme'
 import { groupByWeek } from '@/lib/utils'
 import { SearchBar } from '@/components/manage/SearchBar'
 import { TagFilterSidebar } from '@/components/manage/TagFilterSidebar'
@@ -9,6 +11,7 @@ import { EmptyState } from '@/components/manage/EmptyState'
 
 export function Manage() {
   const { highlights, allTags, updateHighlight, deleteHighlight } = useHighlights()
+  const { theme, toggle: toggleTheme } = useTheme()
   const [searchQuery, setSearchQuery] = useState('')
   const [activeTags, setActiveTags] = useState<Set<string>>(new Set())
   const [editingId, setEditingId] = useState<string | null>(null)
@@ -79,6 +82,13 @@ export function Manage() {
           <div className="flex-1 max-w-sm">
             <SearchBar value={searchQuery} onChange={setSearchQuery} />
           </div>
+          <button
+            onClick={toggleTheme}
+            className="ml-auto rounded-md p-2 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+            aria-label="Toggle theme"
+          >
+            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+          </button>
         </div>
 
         <div className="px-6 py-6">
