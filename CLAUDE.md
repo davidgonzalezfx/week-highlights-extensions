@@ -26,8 +26,8 @@ This is a **Chrome Extension (Manifest V3)** built with Vite + `@crxjs/vite-plug
 ### Data layer
 
 - `src/lib/types.ts` — `Highlight` (id, title, url, notes, tags, timestamp) and `HighlightDraft`
-- `src/lib/storage.ts` — reads/writes all highlights to `localStorage` under key `weekly-highlights-v1`
-- `src/hooks/useHighlights.ts` — single hook that wraps all CRUD operations and listens for `StorageEvent` to sync state across open tabs/pages
+- `src/lib/storage.ts` — reads/writes all highlights to `chrome.storage.local` under key `weekly-highlights-v1`
+- `src/hooks/useHighlights.ts` — single hook that wraps all CRUD operations and listens for `chrome.storage.onChanged` to sync state across open tabs/pages
 
 ### Path alias
 

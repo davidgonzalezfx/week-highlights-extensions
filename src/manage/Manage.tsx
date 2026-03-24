@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react'
-import { Moon, Sun } from 'lucide-react'
+import { Moon, Sun, Download } from 'lucide-react'
 import { useHighlights } from '@/hooks/useHighlights'
 import { useTheme } from '@/hooks/useTheme'
 import { groupByWeek } from '@/lib/utils'
@@ -7,6 +7,7 @@ import { SearchBar } from '@/components/manage/SearchBar'
 import { TagFilterSidebar } from '@/components/manage/TagFilterSidebar'
 import { WeekGroup } from '@/components/manage/WeekGroup'
 import { EditDialog } from '@/components/manage/EditDialog'
+import { ExportDialog } from '@/components/manage/ExportDialog'
 import { EmptyState } from '@/components/manage/EmptyState'
 
 export function Manage() {
@@ -15,6 +16,7 @@ export function Manage() {
   const [searchQuery, setSearchQuery] = useState('')
   const [activeTags, setActiveTags] = useState<Set<string>>(new Set())
   const [editingId, setEditingId] = useState<string | null>(null)
+  const [exportOpen, setExportOpen] = useState(false)
 
   const editingHighlight = editingId
     ? (highlights.find(h => h.id === editingId) ?? null)
@@ -82,13 +84,22 @@ export function Manage() {
           <div className="flex-1 max-w-sm">
             <SearchBar value={searchQuery} onChange={setSearchQuery} />
           </div>
-          <button
-            onClick={toggleTheme}
-            className="ml-auto rounded-md p-2 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
-            aria-label="Toggle theme"
-          >
-            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
-          </button>
+          <div className="ml-auto flex items-center gap-1">
+            <button
+              onClick={() => setExportOpen(true)}
+              className="rounded-md p-2 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+              aria-label="Export highlights"
+            >
+              <Download size={16} />
+            </button>
+            <button
+              onClick={toggleTheme}
+              className="rounded-md p-2 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+              aria-label="Toggle theme"
+            >
+              {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+            </button>
+          </div>
         </div>
 
         <div className="px-6 py-6">
@@ -106,6 +117,12 @@ export function Manage() {
           )}
         </div>
       </main>
+
+      <ExportDialog
+        open={exportOpen}
+        onClose={() => setExportOpen(false)}
+        highlights={highlights}
+      />
 
       <EditDialog
         highlight={editingHighlight}
